@@ -1,0 +1,14 @@
+# Vendor binaries, generated packages, certificates and local files never go into git
+/package/
+/driver/
+/local/
+*.sys
+*.dll
+*.exe
+*.cat
+*.cab
+*.inf
+*.cer
+*.pfx
+*.pvk
+*.log
