@@ -12,9 +12,11 @@
 #>
 param(
     [Parameter(Mandatory)][string]$Source,                       # .cab file or folder with the extracted driver
-    [string]$OutDir = (Join-Path $PSScriptRoot 'package')
+    [string]$OutDir                                              # default: .\package next to this script
 )
 $ErrorActionPreference = 'Stop'
+# Set here because Windows PowerShell 5.1 can leave $PSScriptRoot empty inside param()
+if (-not $OutDir) { $OutDir = Join-Path $PSScriptRoot 'package' }
 
 # SHA-256 of the files in the Microsoft Update Catalog package
 $Pinned = @{

@@ -11,9 +11,11 @@
 #>
 param(
     [ValidateSet('Status', 'Install', 'Uninstall')][string]$Action = 'Status',
-    [string]$Package = (Join-Path $PSScriptRoot 'package')
+    [string]$Package                                             # default: .\package next to this script
 )
 $ErrorActionPreference = 'Stop'
+# Set here because Windows PowerShell 5.1 can leave $PSScriptRoot empty inside param()
+if (-not $Package) { $Package = Join-Path $PSScriptRoot 'package' }
 $HardwareId = 'USB\VID_0B05&PID_19AA'
 $Inf = Join-Path $Package 'netrtwlanu.inf'
 Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'src\Ac58Native.cs')))
