@@ -22,7 +22,7 @@ Tested on one PC: Windows 11 Pro build 26300, adapter `USB\VID_0B05&PID_19AA`, i
 | Windows prefers it over the ASUS driver | Passed |
 | Moves to USB 3 and keeps the driver | Passed |
 | Survives an adapter restart and a replug | Passed |
-| Survives a Windows restart | Not tested yet |
+| Survives a Windows restart | Passed |
 | `ac58.ps1 Uninstall` | Not tested yet |
 | Fewer Wi-Fi drops than the ASUS driver | Unknown, needs days of use |
 
